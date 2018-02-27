@@ -28,16 +28,30 @@ utils
 ```
 ## Book 
 
-L'objet Book correspond au livre couramment lu. C'est donc l'objet le plus haut niveau de bard puisque c'est le singleton contenant l'ensemble des fragments. Selon le type de livre qui est lu, l'objet Book peut ou non disposé d'un objet `Scene` agissant en surcharge de la scène THREE.js. 
+L'objet Book correspond au livre couramment lu. C'est donc l'objet le plus haut niveau de bard puisque c'est le singleton contenant l'ensemble des fragments (Voir `Fragment`). L'objet Book dispose d'un objet `Scene` agissant en surcharge de la scène THREE.js. 
 
 ### BookNavigator
-Cet objet permet comme son nom l'indique de naviguer dans le livre. Il assure donc le passage d'un fragment à un autre. 
+Cet objet permet comme son nom l'indique de naviguer dans le livre. Son but est de fluidifier la navigation de l'utilisateur. 
+- Il assure le passage d'un fragment à un autre via des transitions
+- Il charge en asynchrone les ressources nécessaire aux lancements des prochains Fragment 
+
+## Scene 
+
+La scène est une surcharge de `THREE.Scene`. Elle permet d'ajouter un contrôle supplémentaire et une assistance lors de l'ajout d'une nouvelle mesh dans la scène. 
+Elle est divisé en trois grandes parties disposé sous forme de groupe `THREE.Group`. 
+- Background
+- Scene
+- Foreground
+
+Ces derniers ont des positions donnée dans la scène. 
+Les différents objets `Mesh` développé appartiennent à l'un de ces grands groupes ce qui conditionne leurs positionnement par défaut lors de l'ajout à la scène. 
 
 ## Fragment 
 
-Un fragment est un morceau de livre. On peut l'assimiler à une scène. Un livre est composé d'une multitude de fragments lié entre eux. Chaque fragment dispose de son propre contexte dans lequel il peut animer des élements, afficher du texte, intéragir avec l'utilisateur, etc... Il s'agit en quelques sortes du contrôleur faisant le pont entre les actions de l'utilisateur sur les élements et le déroulement de l'histoire. 
+Un fragment est un morceau de livre. Un livre est composé d'une multitude de fragments lié entre eux. Chaque fragment dispose de son propre contexte dans lequel il peut animer des élements, afficher du texte, intéragir avec l'utilisateur, etc... Il s'agit en quelques sortes du contrôleur faisant le pont entre les actions de l'utilisateur et le déroulement de l'histoire. 
 
 ## Element
+
 Un élement est une division de fragment présentant une ou plusieurs intéractions avec l'utilisateur. Il existe plusieurs élements : 
 - Text
 - Mesh
@@ -52,6 +66,16 @@ Appartenant aux types:
 
 Chacun ont leurs propre comportements, méthodes et intéractions.
 Chaque élément est stocké dans le dossier `/elements` et doit étendre l'objet `Element.js`.
+
+### Mesh
+Cet élément est un objet 3D classique. 
+Il implémente certaines méthodes permettant d'animer plusieurs propriétés en même temps.  
+
+### Character 
+Cet élément permet de manipuler un objet3D ainsi qu'un rig. Il implémente certaines méthode utiles tels que `walk`, `run`, `idle` et implémente un système de crossfading pour permettre des transitions entres ces différentes animations.
+
+### Text 
+L'élément text est un élément HTML. Il permet d'instancier un `Dictionnary` qui va permettre à l'aide de son texte de lier les commandes vocales à des actions du fragments. 
 
 ## Action
 Une action est le lien entre une intéraction de l'utilisateur ou un callback avec un changement dans l'état d'un des élement. 
